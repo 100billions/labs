@@ -270,14 +270,23 @@ footer img{margin:0 auto;height:64px;width:64px;border-radius:50%;object-fit:con
                   <li><a class="menu-row" href="#top">
                     <span class="menu-text"><span class="menu-title">AI Automation</span><span class="menu-sub">Coming soon</span></span>
                   </a></li>
-                  <li><a class="menu-row" href="#order">
-                    <span class="menu-text"><span class="menu-title">Order</span><span class="menu-sub">Get the kit</span></span>
-                  </a></li>
+                  <li>
+                    <button type="button" class="menu-row" aria-expanded="false" onclick="toggleSub(this)">
+                      <span class="menu-text"><span class="menu-title">AI Prompt Engineering</span><span class="menu-sub">Talk to AI right</span></span>
+                      <span class="arrow">▼</span>
+                    </button>
+                    <ul class="sub-list">
+                      <li><button type="button" class="menu-row" onclick="openPill();closeMenu()"><span class="menu-text"><span class="menu-title">The Prompt Pill 💊</span><span class="menu-sub">Free PDF - Get it now</span></span></button></li>
+                    </ul>
+                  </li>
                 </ul>
               </li>
             </ul>
           </li>
           <li><a class="menu-row" href="#kit">
+            <span class="menu-icon">▦</span>
+            <span class="menu-text"><span class="menu-title">What's in the kit</span><span class="menu-sub">In the box</span></span>
+          </a></li>
             <span class="menu-icon">◉</span>
             <span class="menu-text"><span class="menu-title">What's in the kit</span><span class="menu-sub">In the box</span></span>
           </a></li>
