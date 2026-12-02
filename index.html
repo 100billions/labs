@@ -602,6 +602,12 @@ if(heroVideo){
   tryPlay();
 }
   /* Prompt Pill popup */
+function openPill(){
+  var p = document.getElementById('pillPopup');
+  if(!p) return;
+  p.hidden = false;
+  document.body.style.overflow = 'hidden';
+  }
 function closePill(){
   var p = document.getElementById('pillPopup');
   if(!p) return;
@@ -625,17 +631,6 @@ document.addEventListener('click', function(e){
     <div class="pill-preview"></div>
     <a class="btn btn-gold pill-download" href="The_Prompt_Pill_Workbook.pdf" download>Download PDF</a>
     <button type="button" class="pill-later" onclick="closePill()">Maybe later</button>
-  </div>
-  </div>
-  <div id="pillPopup" class="pill-overlay" hidden>
-  <div class="pill-box">
-    <button>✕</button>
-    <span>FREE PDF</span>
-    <h3>The Prompt Pill 💊</h3>
-    <p>A simple 9-part formula...</p>
-    <div class="pill-preview"></div>
-    <a href="The_Prompt_Pill_Workbook.pdf" download>Download PDF</a>
-    <button>Maybe later</button>
   </div>
   </div>
 </body>
