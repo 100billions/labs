@@ -667,6 +667,88 @@ document.addEventListener('click', function(e){
   var p = document.getElementById('pillPopup');
   if(p && !p.hidden && e.target === p) closePill();
 });
+  /* ===== THE SYSTEM - The Circle orbit + Infinity Zoom ===== */
+(function(){
+  var stage = document.getElementById('circleStage');
+  if(!stage) return;
+  var dots = Array.prototype.slice.call(stage.querySelectorAll('.circle-dot'));
+  var oval = document.getElementById('circleOval');
+  var stageName = document.getElementById('circleStageName');
+  var angle = -90;
+  var activeIndex = 0;
+  var timer = null;
+  var started = false;
+  function place(){
+    dots.forEach(function(dot, i){
+      var a = (angle + i * 72) * Math.PI / 180;
+      var x = 50 + 38 * Math.cos(a);
+      var y = 50 + 46 * Math.sin(a);
+      dot.style.left = x + '%';
+      dot.style.top = y + '%';
+      dot.style.transform = 'translate(-50%,-50%)';
+      var dist = Math.abs(((i - activeIndex) + 5) % 5);
+      var isTop = (i === activeIndex);
+      dot.classList.toggle('active', isTop);
+      dot.style.opacity = isTop ? '1' : (dist === 1 || dist === 4 ? '.85' : '.6');
+      dot.style.zIndex = isTop ? 5 : 4;
+      if(isTop) dot.style.transform = 'translate(-50%,-50%) scale(1.08)';
+    });
+    if(stageName){
+      stageName.style.opacity = '0';
+      stageName.style.transform = 'translateY(6px)';
+      setTimeout(function(){
+        stageName.textContent = dots[activeIndex].getAttribute('data-stage');
+        stageName.style.opacity = '1';
+        stageName.style.transform = 'translateY(0)';
+      }, 220);
+    }
+    if(oval){
+      oval.style.transform = 'scale(1.03)';
+      setTimeout(function(){ oval.style.transform = 'scale(1)'; }, 500);
+    }
+  }
+  function step(){
+    activeIndex = (activeIndex + 1) % dots.length;
+    angle = angle - 72;
+    place();
+  }
+  function start(){
+    if(started) return;
+    started = true;
+    place();
+    timer = setInterval(step, 2800);
+  }
+  function pause(){
+    if(timer){ clearInterval(timer); timer = null; }
+  }
+  function resume(){
+    if(!started || timer) return;
+    timer = setInterval(step, 2800);
+  }
+  dots.forEach(function(dot, i){
+    dot.addEventListener('click', function(){
+      pause();
+      var diff = (i - activeIndex + 5) % 5;
+      activeIndex = i;
+      angle = angle - (diff * 72);
+      place();
+      setTimeout(resume, 4000);
+    });
+  });
+  stage.addEventListener('mouseenter', pause);
+  stage.addEventListener('mouseleave', resume);
+  stage.addEventListener('focusin', pause);
+  stage.addEventListener('focusout', resume);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      if(entries[0].isIntersecting) start();
+    }, {threshold: 0.3});
+    io.observe(stage);
+  } else {
+    start();
+  }
+  place();
+})();
 </script>
   <div id="pillPopup" class="pill-overlay" hidden>
   <div class="pill-box">
