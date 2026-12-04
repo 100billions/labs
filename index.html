@@ -707,11 +707,26 @@ document.addEventListener('click', function(e){
       setTimeout(function(){ oval.style.transform = 'scale(1)'; }, 500);
     }
   }
-  function step(){
-    activeIndex = (activeIndex + 1) % dots.length;
-    angle = angle - 72;
-    place();
-  }
+    function step(){
+    var startAngle = angle;
+    var targetAngle = angle - 72;
+    var startTime = null;
+    var duration = 900;
+    function animate(t){
+      if(!startTime) startTime = t;
+      var p = Math.min((t - startTime) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      angle = startAngle + (targetAngle - startAngle) * eased;
+      place();
+      if(p < 1){
+        requestAnimationFrame(animate);
+      } else {
+        activeIndex = (activeIndex + 1) % dots.length;
+        place();
+      }
+    }
+    requestAnimationFrame(animate);
+    }
   function start(){
     if(started) return;
     started = true;
