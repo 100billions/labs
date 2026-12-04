@@ -219,7 +219,9 @@ footer img{margin:0 auto;height:64px;width:64px;border-radius:50%;object-fit:con
   .circle-glow-top{position:absolute;left:50%;top:4%;width:132px;height:132px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,215,130,.55) 0%,rgba(197,168,106,.32) 38%,rgba(197,168,106,0) 68%);box-shadow:0 0 40px 12px rgba(197,168,106,.45),0 0 90px 30px rgba(197,168,106,.18);pointer-events:none;z-index:2}
 .circle-glow-center{position:absolute;left:50%;top:50%;width:240px;height:240px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,215,130,.28) 0%,rgba(197,168,106,.12) 45%,rgba(197,168,106,0) 70%);box-shadow:0 0 50px 18px rgba(197,168,106,.22);pointer-events:none;z-index:1}
 .circle-dot.active{background:#C5A86A;color:#171204;box-shadow:0 0 0 2px rgba(255,215,130,.6);transform:translate(-50%,-50%) scale(1.08)}
-.circle-system{background:#121110;color:#fff;padding:72px 20px 64px;text-align:center;overflow:hidden}
+.circle-system{position:relative;background:#000 url('tesla.jpg') center center/cover no-repeat;color:#fff;padding:72px 20px 64px;text-align:center;overflow:hidden}
+.circle-system::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(0,0,0,.25) 0%,rgba(0,0,0,.75) 62%,rgba(0,0,0,.96) 100%);pointer-events:none;z-index:0}
+.circle-system > *{position:relative;z-index:1}
 .circle-system .sys-eyebrow{letter-spacing:.24em;text-transform:uppercase;font-size:.68rem;font-weight:800;color:#C5A86A}
 .circle-system h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(2.6rem,6vw,4.5rem);line-height:.95;margin-top:12px}
 .circle-system .sys-sub{margin:14px auto 0;max-width:34rem;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.35rem;color:#D8D2C7;line-height:1.4}
