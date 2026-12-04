@@ -216,6 +216,9 @@ footer img{margin:0 auto;height:64px;width:64px;border-radius:50%;object-fit:con
 .pill-download{width:100%;margin-top:18px}
 .pill-later{display:block;margin:14px auto 0;background:none;border:0;cursor:pointer;font-size:13px;font-weight:700;color:#6B655A}
 /* ===== THE SYSTEM - The Circle ===== */
+  .circle-glow-top{position:absolute;left:50%;top:4%;width:132px;height:132px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,215,130,.55) 0%,rgba(197,168,106,.32) 38%,rgba(197,168,106,0) 68%);box-shadow:0 0 40px 12px rgba(197,168,106,.45),0 0 90px 30px rgba(197,168,106,.18);pointer-events:none;z-index:2}
+.circle-glow-center{position:absolute;left:50%;top:50%;width:240px;height:240px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,215,130,.28) 0%,rgba(197,168,106,.12) 45%,rgba(197,168,106,0) 70%);box-shadow:0 0 50px 18px rgba(197,168,106,.22);pointer-events:none;z-index:1}
+.circle-dot.active{background:#C5A86A;color:#171204;box-shadow:0 0 0 2px rgba(255,215,130,.6);transform:translate(-50%,-50%) scale(1.08)}
 .circle-system{background:#121110;color:#fff;padding:72px 20px 64px;text-align:center;overflow:hidden}
 .circle-system .sys-eyebrow{letter-spacing:.24em;text-transform:uppercase;font-size:.68rem;font-weight:800;color:#C5A86A}
 .circle-system h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(2.6rem,6vw,4.5rem);line-height:.95;margin-top:12px}
@@ -233,7 +236,7 @@ footer img{margin:0 auto;height:64px;width:64px;border-radius:50%;object-fit:con
 .circle-dot{position:absolute;width:96px;height:96px;border-radius:50%;border:1.5px solid #C5A86A;background:#121110;color:#EAD9A9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;z-index:4;transition:left .9s ease,top .9s ease,transform .6s ease,background .4s,box-shadow .4s,opacity .4s;text-align:center;padding:8px}
 .circle-dot small{font-size:11px;font-weight:800;color:#C5A86A}
 .circle-dot b{font-size:15px;line-height:1.1}
-.circle-dot.active{background:#C5A86A;color:#171204;box-shadow:0 0 0 6px rgba(197,168,106,.18),0 0 40px rgba(197,168,106,.55);transform:translate(-50%,-50%) scale(1.08)}
+.circle-dot.active{background:#C5A86A;color:#171204;box-shadow:0 0 0 2px rgba(255,215,130,.6);transform:translate(-50%,-50%) scale(1.08)}
 .circle-dot.active small{color:#171204}
 .circle-flow{margin-top:18px;color:#C5A86A;font-weight:800;letter-spacing:.04em}
 @media(max-width:560px){.circle-dot{width:76px;height:76px}.circle-dot b{font-size:12px}.circle-stage{aspect-ratio:1/1.25}}
